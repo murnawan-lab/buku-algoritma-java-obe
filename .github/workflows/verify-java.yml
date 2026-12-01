@@ -1,0 +1,26 @@
+name: Verify Java Sources (JDK 21 LTS)
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Compile all 43 Java files (strict UTF-8)
+        run: |
+          mkdir -p build
+          javac -encoding UTF-8 -d build src/bab*/*.java src/ujian/*.java
+          echo "All Java files compiled cleanly!"
